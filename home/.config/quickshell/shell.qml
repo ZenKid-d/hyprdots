@@ -402,6 +402,30 @@ ShellRoot {
         }
     }
 
+    // ── LAYOUT ──────────────────────────────────────────────────────────────
+    //
+    // The island says which layout a switch landed on (Alt + Shift, or the
+    // bar's piece). The first reading is the shell catching up with a layout
+    // already in use, not a switch, so nothing is said then.
+    Connections {
+        id: layoutAnnouncer
+
+        target: KeyboardService
+
+        property string announced: ""
+
+        function onLayoutChanged(): void {
+            if (KeyboardService.layout === "")
+                return
+            if (layoutAnnouncer.announced !== ""
+                && layoutAnnouncer.announced !== KeyboardService.layout
+                && !LockService.locked)
+                OsdService.requested(KeyboardService.codeFor(KeyboardService.layout),
+                    KeyboardService.layout, -1)
+            layoutAnnouncer.announced = KeyboardService.layout
+        }
+    }
+
     // ── LID ─────────────────────────────────────────────────────────────────
     //
     // Handled here rather than with `switch:` binds in Lua. MonitorService's

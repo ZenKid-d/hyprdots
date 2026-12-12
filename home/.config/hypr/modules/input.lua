@@ -9,10 +9,13 @@
 
 hl.config({
     input = {
-        kb_layout  = "us",
+        -- Latin and Russian together; Alt + Shift switches through xkb, so
+        -- every application sees the same state. Settings → Input owns these
+        -- at runtime and pushes its store over this, so the two stay equal.
+        kb_layout  = "us,ru",
         kb_variant = "",
         kb_model   = "",
-        kb_options = "",
+        kb_options = "grp:alt_shift_toggle",
         kb_rules   = "",
 
         follow_mouse = 1,

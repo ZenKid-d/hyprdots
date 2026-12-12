@@ -38,14 +38,21 @@ Singleton {
 
     readonly property int activeIndex: root.layoutList.findIndex(entry => entry.name === root.layout)
 
+    // The figure for one layout's description ("US", "RU"). A function as well
+    // as the bar's property: a caller handling a switch reads the description
+    // it just received, because a binding on `shortCode` has not caught up
+    // with the change by the time the handler runs.
+    function codeFor(description: string): string {
+        const position = root.layoutList.findIndex(entry => entry.name === description)
+        if (position >= 0)
+            return root.layoutList[position].code.toUpperCase()
+        const inside = /\(([^),]+)/.exec(description)
+        return inside ? inside[1].slice(0, 3).toUpperCase() : description.slice(0, 2).toUpperCase()
+    }
+
     // The figure on the bar: the layout's code ("US", "FR"). When the layout
     // is not among the configured ones, the bracket in its name, or its start.
-    readonly property string shortCode: {
-        if (root.activeIndex >= 0)
-            return root.layoutList[root.activeIndex].code.toUpperCase()
-        const inside = /\(([^),]+)/.exec(root.layout)
-        return inside ? inside[1].slice(0, 3).toUpperCase() : root.layout.slice(0, 2).toUpperCase()
-    }
+    readonly property string shortCode: root.codeFor(root.layout)
 
     function refresh(): void {
         reader.running = true
