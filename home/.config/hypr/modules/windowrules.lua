@@ -53,15 +53,16 @@ hl.window_rule({
 })
 
 
--- · YouTube in the browser: no blur behind the video. The title changes as
--- · soon as the tab does, so the rule lifts on any other page.
+-- · YouTube in the browser: turn off hyprglass (and keep Hyprland's blur off
+-- · as well). The tag is dynamic, so it follows the title when the tab changes.
 hl.window_rule({
-    name  = "youtube-no-blur",
+    name  = "youtube-no-glass",
     match = {
         class = "^(helium|google-chrome|chrome-.*|chromium|firefox)$",
         title = ".*YouTube.*",
     },
 
+    tag     = "+hyprglass_disabled",
     no_blur = true,
 })
 
