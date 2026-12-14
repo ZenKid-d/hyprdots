@@ -3921,8 +3921,13 @@ def pick_accent(swatches):
     if vibrant:
         return max(vibrant, key=lambda c: c["sat"] * 2.0 + (1.0 - abs(c["lum"] - 0.55)))
 
-    colorful = [c for c in candidates if c["sat"] > 0.1]
-    return max(colorful, key=lambda c: c["sat"]) if colorful else NEUTRAL_ACCENT
+    # Near-black pixels can have a high saturation purely from quantisation;
+    # never choose them for an accent. A monochrome wallpaper instead contributes
+    # its brightest swatch (a glowing line), which reads as a silver accent.
+    colorful = [c for c in candidates if c["sat"] > 0.1 and c["lum"] > 0.25]
+    if colorful:
+        return max(colorful, key=lambda c: c["sat"] * 2.0 + (1.0 - abs(c["lum"] - 0.55)))
+    return max(candidates, key=lambda c: c["lum"])
 
 
 def build_palette(image_path):
