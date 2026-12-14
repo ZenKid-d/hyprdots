@@ -16,8 +16,9 @@ hl.config({
         gaps_in  = 7,
         gaps_out = 18,
 
-        -- No borders, hence no col.*_border: the gaps and rounding separate
-        -- windows.
+        -- No border here; the shell pushes border_size = 2 at runtime from
+        -- Settings → Appearance, so the gaps, rounding and that border
+        -- separate windows.
         border_size = 0,
 
         -- Snap floating windows to the same gaps tiled ones get.

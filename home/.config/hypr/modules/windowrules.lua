@@ -101,6 +101,16 @@ hl.window_rule({
     size   = {1000, 620},
 })
 
+-- · the scratchpad terminal from Settings → Scratchpads (Super + grave)
+hl.window_rule({
+    name  = "scratchpad-terminal",
+    match = { class = "^impasto-scratchpad$" },
+
+    float  = true,
+    center = true,
+    size   = {1000, 620},
+})
+
 
 -- ── APPS ────────────────────────────────────────────────────────────────────
 
@@ -125,70 +135,25 @@ hl.window_rule({
 -- Chromium's Wayland backend scales every axis delta by kWheelDelta /
 -- kAxisValueScale = 53 / 10 (ui/ozone/platform/wayland/host/
 -- wayland_pointer.cc), so it scrolls 5.3× faster than GTK/Qt. 0.19 ≈ 1/5.3.
--- Chrome web apps report `chrome-<id>-Default`.
+-- Chrome web apps report `chrome-<id>-Default`. Helium is a Chromium fork
+-- and reports the class `helium` (checked with hyprctl).
 hl.window_rule({
     name  = "chromium-touchpad-scroll",
-    match = { class = "^(google-chrome|chrome-.*|discord|code)$" },
+    match = { class = "^(google-chrome|chrome-.*|discord|code|helium)$" },
 
     scroll_touchpad = 0.19,
 })
 
 
--- ── MATLAB ──────────────────────────────────────────────────────────────────
+-- ── TELEGRAM ────────────────────────────────────────────────────────────────
 
 hl.window_rule({
-    name  = "matlab-main-tiling",
-    match = {
-        class         = "^MATLAB R2025b Update.*$",
-        initial_title = "^MATLAB$",
-    },
-
-    tile = true,
-})
-
-hl.window_rule({
-    name  = "matlab-figures-float",
-    match = {
-        class = "^MATLAB R2025b Update.*$",
-        title = "^Figures$",
-    },
+    name  = "telegram-float",
+    match = { class = "^(org\\.telegram\\.desktop|Telegram)$" },
 
     float  = true,
     center = true,
-})
-
-hl.window_rule({
-    name  = "matlab-opening-fix",
-    match = {
-        class         = "^MATLAB R2025b Update.*$",
-        initial_title = "^Opening...$",
-    },
-
-    float  = true,
-    center = true,
-})
-
-hl.window_rule({
-    name  = "matlab-addons-float",
-    match = {
-        class = "^MATLAB R2025b Update.*$",
-        title = "^Add-On Explorer$",
-    },
-
-    float  = true,
-    center = true,
-    size   = {1000, 800},
-})
-
-hl.window_rule({
-    name  = "aa-practices-float",
-    match = {
-        class = "^practice[0-9]+-Main$",
-        title = "^Practice [0-9]+.*$",
-    },
-
-    float  = true,
-    center = true,
+    size   = {500, 800},
 })
 
 

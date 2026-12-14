@@ -7,7 +7,8 @@
 -- │                                                                          │
 -- ╰──────────────────────────────────────────────────────────────────────────╯
 
--- No bind uses /, ., ' or `: they are shifted or dead keys on a Spanish layout.
+-- The layout is us,ru (Alt + Shift). Keys that need a shift or are dead on
+-- either layout are avoided where there is a plain alternative.
 
 local apps    = require("modules.programs")
 local mainMod = "SUPER"
@@ -373,9 +374,6 @@ bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOU
 bind("XF86MonBrightnessUp",   hl.dsp.global("quickshell:brightnessUp"),                          { locked = true, repeating = true, description = "Media · Brightness up" })
 bind("XF86MonBrightnessDown", hl.dsp.global("quickshell:brightnessDown"),                        { locked = true, repeating = true, description = "Media · Brightness down" })
 
--- · Acer laptops send XF86Launch6 for the microphone key
-bind("XF86Launch6",           hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, description = "Media · Mute microphone (Acer)" })
-
 -- · Caps Lock, passed on as ever and told to the shell, which says on the
 -- · island whether it is now on or off: Hyprland sends no event for it
 bind("Caps_Lock", hl.dsp.global("quickshell:capsLock"),
@@ -397,7 +395,7 @@ bind(mainMod .. " + X",         hl.dsp.global("quickshell:session"), { descripti
 bind("CTRL + ALT + Delete",     hl.dsp.global("quickshell:session"), { description = "Session · Session menu, from CTRL + ALT + Delete" })
 bind("XF86PowerOff",            hl.dsp.global("quickshell:session"), { description = "Session · Session menu, from the power button" })
 bind(mainMod .. " + L",         hl.dsp.global("quickshell:lock"),    { description = "Session · Lock the screen" })
-bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { description = "Session · Exit Hyprland" })
+bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"), { description = "Session · Exit Hyprland" })
 
 
 -- ── UTILITIES ───────────────────────────────────────────────────────────────
@@ -435,8 +433,8 @@ bind(mainMod .. " + G",         hl.dsp.global("quickshell:games"),      { descri
 bind(mainMod .. " + S",         hl.dsp.global("quickshell:notes"),      { description = "Shell · Open the notes" })
 bind(mainMod .. " + K",         hl.dsp.global("quickshell:board"),      { description = "Shell · Open the task board" })
 
--- · key sheet, read from `hyprctl binds`. H, since / is SHIFT + 7 on a
--- · Spanish layout
+-- · key sheet, read from `hyprctl binds`. H, since / needs Shift on both
+-- · the us and the ru layout
 bind(mainMod .. " + H",         hl.dsp.global("quickshell:keys"),       { description = "Shell · Show every key" })
 
 -- · the same sheet in a window of its own
