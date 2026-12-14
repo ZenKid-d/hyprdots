@@ -53,6 +53,19 @@ hl.window_rule({
 })
 
 
+-- · YouTube in the browser: no blur behind the video. The title changes as
+-- · soon as the tab does, so the rule lifts on any other page.
+hl.window_rule({
+    name  = "youtube-no-blur",
+    match = {
+        class = "^(helium|google-chrome|chrome-.*|chromium|firefox)$",
+        title = ".*YouTube.*",
+    },
+
+    no_blur = true,
+})
+
+
 -- · the key sheet in a window, floated and sized the same way.
 hl.window_rule({
     name  = "quickshell-keys",
