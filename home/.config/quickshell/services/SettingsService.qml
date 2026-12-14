@@ -85,15 +85,11 @@ Singleton {
     readonly property alias wallpaperFavourites: config.wallpaperFavourites
     readonly property alias githubUser: config.githubUser
     readonly property alias markets: config.markets
-    readonly property alias petStyle: config.petStyle
     readonly property alias launcherResults: config.launcherResults
     readonly property alias launcherOrder: config.launcherOrder
     readonly property alias launcherSearchUrl: config.launcherSearchUrl
     readonly property alias launcherFits: config.launcherFits
     readonly property alias emojiTone: config.emojiTone
-    readonly property alias cameraEnabled: config.cameraEnabled
-    readonly property alias cameraEffect: config.cameraEffect
-    readonly property alias cameraReactions: config.cameraReactions
     readonly property alias clipboardHistory: config.clipboardHistory
     readonly property alias clipboardKeep: config.clipboardKeep
     readonly property alias clipboardImages: config.clipboardImages
@@ -113,7 +109,6 @@ Singleton {
     readonly property alias captureShape: config.captureShape
     readonly property alias captureKind: config.captureKind
     readonly property alias notesHandwriting: config.notesHandwriting
-    readonly property alias deckOnEmpty: config.deckOnEmpty
     readonly property alias spectrumOnEmpty: config.spectrumOnEmpty
     readonly property alias workspaceCount: config.workspaceCount
     readonly property alias workspaceMax: config.workspaceMax
@@ -377,7 +372,7 @@ Singleton {
         "emojiTone",
         "doNotDisturb", "nightLight", "nightTemperature", "barHidden", "desktopHidden",
         "gameMode", "powerTileProfile", "brightnessBelowFloor", "themeTargets", "calendarLinks",
-        "cameraEnabled", "cameraEffect", "cameraReactions", "wallpaperFavourites",
+        "wallpaperFavourites",
         "recorderAudio", "captureShape", "captureKind"
     ]
 
@@ -650,18 +645,6 @@ Singleton {
         // light to dark. The person's, so it stays with the machine.
         property int emojiTone: 0
 
-        // ── CAMERA ──────────────────────────────────────────────────
-        //
-        // Off takes the virtual camera away from every program. Off until
-        // switched on, since a call with effects costs a core.
-        property bool cameraEnabled: false
-
-        // One of `CameraService.effects`.
-        property string cameraEffect: "natural"
-
-        // The gestures that set off a reaction, by `CameraService.reactions` id.
-        property var cameraReactions: ["thumbsup", "heart", "peace", "thumbsdown", "horns", "ok"]
-
         // ── CLIPBOARD ───────────────────────────────────────────────
         //
         // Off stops the watcher, not just the list.
@@ -715,9 +698,6 @@ Singleton {
 
         // Note bodies in the handwriting font instead of the UI font.
         property bool notesHandwriting: true
-
-        // Show edge note decks only on empty workspaces.
-        property bool deckOnEmpty: false
 
         // Show the spectrum only on empty workspaces.
         property bool spectrumOnEmpty: false
@@ -817,18 +797,13 @@ Singleton {
         //            desktop's
         //   style    how its capsule is drawn; absent means the desktop's
         //   opacity  how solid it is; absent means the desktop's
-        //   note     for a notes widget, which note; absent means the
-        //            front of the deck
         //
-        // Or a deck of notes on a screen edge:
+        // Or the spectrum's bars along a screen edge:
         //
-        //   key      "notes-2"
-        //   id       "notes"
+        //   key      "spectrum-left"
+        //   id       "spectrum"
         //   screen   as above
         //   edge     "left", "right" or "bottom"
-        //   notes    the note keys on it, in order along the edge
-        //   along    where on the edge, 0 to 1 from its first corner
-        //   takesNew true on the one deck new notes land on
         property var desktopWidgets: []
 
         // The theme for widgets without their own, from
@@ -966,10 +941,6 @@ Singleton {
         // The markets widget's pairs, BASE/QUOTE or a coin alone (in US
         // dollars), separated by commas.
         property string markets: "BTC, ETH, EUR/USD"
-
-        // One of `PetService.styles`: how the pet is drawn, everywhere it is
-        // drawn.
-        property string petStyle: "creature"
 
         // Idle timeouts in minutes, 0 = never; all off by default.
         // `IdleService` runs one monitor per value.

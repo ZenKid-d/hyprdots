@@ -40,12 +40,9 @@ Item {
         timer: timerFace,
         volume: volumeFace,
         brightness: brightnessFace,
-        tasks: tasksFace,
         updates: updatesFace,
         network: networkFace,
         bluetooth: bluetoothFace,
-        pet: creatureFace,
-        games: gamesFace,
         photo: photoFace
     })
 
@@ -68,11 +65,8 @@ Item {
     Component { id: timerFace;      TimerFace      { family: root.family; ink: root.ink } }
     Component { id: volumeFace;     VolumeFace     { family: root.family; ink: root.ink } }
     Component { id: brightnessFace; BrightnessFace { family: root.family; ink: root.ink } }
-    Component { id: tasksFace;      TasksFace      { family: root.family; ink: root.ink } }
     Component { id: updatesFace;    UpdatesFace    { family: root.family; ink: root.ink } }
     Component { id: networkFace;    NetworkFace    { family: root.family; ink: root.ink } }
     Component { id: bluetoothFace;  BluetoothFace  { family: root.family; ink: root.ink } }
-    Component { id: creatureFace;   CreatureFace   { family: root.family; ink: root.ink } }
-    Component { id: gamesFace;      GamesFace      { family: root.family; ink: root.ink } }
     Component { id: photoFace;      PhotoFace      { family: root.family; ink: root.ink; row: root.row } }
 }

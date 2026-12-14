@@ -112,18 +112,7 @@ SettingsSection {
     SettingGroup {
         title: Tr.t("Behaviour")
         note: Tr.t("What makes way when a window opens on the workspace.")
-        hint: Tr.t("The notes stuck on the screen's edges and the spectrum's bars leave when a window opens and come back when the last one closes; the spectrum stops listening meanwhile. Off, the notes stay over the windows and the bars under them.")
-
-        SettingRow {
-            label: Tr.t("Notes on the edges")
-            reading: SettingsService.deckOnEmpty
-                ? Tr.t("Gone while a window is open") : Tr.t("Over the windows")
-
-            ToggleSwitch {
-                checked: SettingsService.deckOnEmpty
-                onToggled: checked => SettingsService.set("deckOnEmpty", checked)
-            }
-        }
+        hint: Tr.t("The spectrum's bars leave when a window opens and come back when the last one closes; the spectrum stops listening meanwhile. Off, the bars stay under the windows.")
 
         SettingRow {
             label: Tr.t("Spectrum")

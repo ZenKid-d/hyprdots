@@ -363,10 +363,6 @@ Card {
                 Layout.fillWidth: true
                 task: modelData
                 dated: false
-                onOpened: {
-                    TasksService.open(modelData.key)
-                    root.panelRequested("board")
-                }
             }
         }
 

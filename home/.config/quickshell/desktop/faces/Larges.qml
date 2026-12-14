@@ -28,7 +28,7 @@ Item {
     // Colours resolved by the widget. Faces read this rather than `Theme`.
     property var ink: DesktopService.inkFor(null)
 
-    // The desktop row, for faces that draw what it names (a note).
+    // The desktop row, for faces that draw what it names (a picture).
     property var row: null
 
     readonly property var components: ({
@@ -40,8 +40,6 @@ Item {
         media: mediaLarge,
         claude: claudeLarge,
         codex: codexLarge,
-        notes: notesLarge,
-        tasks: tasksLarge,
         photo: photoLarge,
         spectrum: spectrumLarge
     })
@@ -642,10 +640,6 @@ Item {
                                 text: root.ink.text, muted: root.ink.muted, accent: root.ink.accent,
                                 accentText: root.ink.accentText, raised: root.ink.raised, red: Theme.red
                             })
-                            onOpened: {
-                                TasksService.open(modelData.key)
-                                ModuleService.requestPanel("board")
-                            }
                         }
                     }
                 }
@@ -782,74 +776,11 @@ Item {
         }
     }
 
-    // A note is its text at any size; see `NoteFace`.
-    Component {
-        id: notesLarge
-
-        NoteFace { ink: root.ink; row: root.row; family: "4x4" }
-    }
-
     // A picture of your own; see `PhotoFace`.
     Component {
         id: photoLarge
 
         PhotoFace { ink: root.ink; row: root.row; family: "4x4" }
-    }
-
-    // The 2×2 with its middle filled in: the next six tasks, soonest first,
-    // each with its day and checkbox.
-    Component {
-        id: tasksLarge
-
-        WidgetFace {
-
-            ink: root.ink
-            label: Tr.t("Tasks")
-            reading: `${TasksService.pending}`
-            note: TasksService.pending === 0
-                ? (TasksService.count === 0 ? Tr.t("nothing yet") : Tr.t("all done"))
-                : TasksService.summary
-            tint: TasksService.overdue.length > 0 ? Theme.red : root.ink.text
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰄲"
-                font.family: Theme.fontMono
-                font.pixelSize: 30
-                color: root.ink.text
-            }
-
-            body: [
-                Column {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    spacing: 2
-
-                    Repeater {
-                        model: ScriptModel {
-                            values: TasksService.queue.slice(0, 6)
-                            objectProp: "key"
-                        }
-
-                        TaskRow {
-                            required property var modelData
-
-                            width: parent.width
-                            task: modelData
-                            ink: ({
-                                text: root.ink.text, muted: root.ink.muted, accent: root.ink.accent,
-                                accentText: root.ink.accentText, raised: root.ink.raised, red: Theme.red
-                            })
-                            onOpened: {
-                                TasksService.open(modelData.key)
-                                ModuleService.requestPanel("board")
-                            }
-                        }
-                    }
-                }
-            ]
-        }
     }
 
     // The bars in a capsule; see `SpectrumFace`.

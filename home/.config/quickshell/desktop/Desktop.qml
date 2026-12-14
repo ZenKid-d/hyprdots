@@ -37,8 +37,8 @@ PanelWindow {
 
     readonly property bool editing: DesktopService.editing
 
-    // Every board is one screen's, and nothing on it ever leaves: widgets,
-    // decks and the grid are this screen's alone. The mode is held by the
+    // Every board is one screen's, and nothing on it ever leaves: widgets and
+    // the grid are this screen's alone. The mode is held by the
     // screen it was entered from, the card is on the screen the pointer is
     // on, and the inspector and the picker are beside the widget they are
     // about, whichever screen that is on.
@@ -57,7 +57,7 @@ PanelWindow {
     // being dragged, and the card changing screens under it would take the
     // drag with it.
     readonly property bool claims: root.editing && pointerOn.hovered
-        && !DesktopService.inHand && DeckService.dragging === ""
+        && !DesktopService.inHand
 
     onClaimsChanged: if (root.claims) DesktopService.galleryScreen = root.screenName
 
@@ -94,7 +94,7 @@ PanelWindow {
         active: root.editing && root.hosting
         // Defensive: both lists are read while the singletons are still
         // being built, and one of them is briefly undefined.
-        windows: (DesktopService.windows ?? []).concat(DeckService.windows ?? [])
+        windows: DesktopService.windows ?? []
         onCleared: DesktopService.edit(false)
     }
 
@@ -392,9 +392,8 @@ PanelWindow {
 
     // ── MENU ────────────────────────────────────────────────────────────────
     //
-    // Right-click menu. On the background: arrange, new note, wallpaper,
-    // palette, settings. On a widget: Edit (opens its inspector), Remove, and
-    // Open for a note.
+    // Right-click menu. On the background: arrange, wallpaper, palette,
+    // settings. On a widget: Edit (opens its inspector) and Remove.
     //
     // A surface of its own on the top layer, so the desk stays under the
     // windows while it is open: raising the desk for it drew every widget over
@@ -408,8 +407,6 @@ PanelWindow {
             CornerGuard {}
 
             readonly property var menu: root.menu
-            readonly property var row: menu && menu.key !== "" ? DesktopService.entryOf(menu.key) : null
-            readonly property bool onNote: row !== null && row.id === "notes"
 
             screen: root.screen
 
@@ -454,30 +451,22 @@ PanelWindow {
                     if (menuWindow.menu.key === "") {
                         return [
                             { id: "arrange", label: Tr.t("Arrange widgets"), icon: "󰆾", warn: false },
-                            { id: "note", label: Tr.t("New note"), icon: "󰎞", warn: false },
                             { id: "wallpaper", label: Tr.t("Wallpaper"), icon: "󰸉", warn: false },
                             { id: "palette", label: Tr.t("Palette"), icon: "󰏘", warn: false },
                             { id: "settings", label: Tr.t("Settings"), icon: "󰒓", warn: false }
                         ]
                     }
                     const rows = []
-                    if (menuWindow.onNote)
-                        rows.push({ id: "open", label: Tr.t("Open"), icon: "󰏫", warn: false })
                     rows.push({ id: "edit", label: Tr.t("Edit"), icon: "󰆾", warn: false })
                     rows.push({ id: "remove", label: Tr.t("Remove"), icon: "󰆴", warn: true })
                     return rows
                 }
                 onChosen: id => {
                     const menu = menuWindow.menu
-                    const row = menuWindow.row
                     DesktopService.closeMenu()
                     switch (id) {
                     case "arrange":
                         DesktopService.edit(true, root.screenName)
-                        break
-                    case "note":
-                        NotesService.create()
-                        ModuleService.requestPanel("notes")
                         break
                     case "wallpaper":
                         ModuleService.requestPanel("appearance")
@@ -488,12 +477,6 @@ PanelWindow {
                     case "settings":
                         DesktopService.settingsRequested()
                         break
-                    case "open": {
-                        const note = NotesService.noteFor(row)
-                        NotesService.open(note ? note.key : "")
-                        ModuleService.requestPanel("notes")
-                        break
-                    }
                     case "edit":
                         DesktopService.edit(true, root.screenName)
                         DesktopService.selected = menu.key

@@ -16,8 +16,7 @@ import Quickshell.Io
 import "../theme"
 
 // Tasks: a line, a state (to do, doing, done) and an optional due day. The
-// board lays them out by state and the calendar marks them by day; both read
-// the same list. Unlike notes (`NotesService`), tasks have a state and a date.
+// calendar marks them by day and reads this list.
 //
 // Stored in `tasks.json` in the state directory, written after a short
 // debounce.

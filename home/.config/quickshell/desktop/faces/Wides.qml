@@ -29,7 +29,7 @@ Item {
     // Colours resolved by the widget. Faces read this rather than `Theme`.
     property var ink: DesktopService.inkFor(null)
 
-    // The desktop row, for faces that draw what it names (a note).
+    // The desktop row, for faces that draw what it names (a picture).
     property var row: null
 
     readonly property var components: ({
@@ -47,12 +47,9 @@ Item {
         claude: claudeWide,
         codex: codexWide,
         timer: timerWide,
-        pet: petWide,
         media: mediaWide,
         clock: clockWide,
         calendar: calendarWide,
-        notes: notesWide,
-        tasks: tasksWide,
         photo: photoWide,
         spectrum: spectrumWide
     })
@@ -716,35 +713,6 @@ Item {
         }
     }
 
-    Component {
-        id: petWide
-
-        WidgetFace {
-
-            ink: root.ink
-            label: PetService.name !== "" ? PetService.name : Tr.t("Pet")
-            reading: PetService.hatched ? Tr.t("Lv %1").arg(PetService.level) : Tr.t("Egg")
-            note: PetService.moodLine
-            extraShare: 0.4
-
-            RingIndicator {
-                anchors.fill: parent
-                thickness: 3
-                progress: PetService.progress
-                trackColor: root.ink.dim
-                fillColor: root.ink.text
-            }
-
-            extra: [
-                PetFace {
-                    anchors.centerIn: parent
-                    size: 56
-                    lively: true
-                }
-            ]
-        }
-    }
-
     // ── TIME ────────────────────────────────────────────────────────────────
 
     Component {
@@ -947,70 +915,6 @@ Item {
                 Behavior on opacity { NumberAnimation { duration: Theme.durationFast } }
             }
         }
-    }
-
-    // The 2×2 plus the next three tasks, with checkboxes.
-    Component {
-        id: tasksWide
-
-        WidgetFace {
-
-            ink: root.ink
-            label: Tr.t("Tasks")
-            reading: `${TasksService.pending}`
-            note: TasksService.pending === 0
-                ? (TasksService.count === 0 ? Tr.t("nothing yet") : Tr.t("all done"))
-                : TasksService.summary
-            tint: TasksService.overdue.length > 0 ? Theme.red : root.ink.text
-            extraShare: 0.55
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰄲"
-                font.family: Theme.fontMono
-                font.pixelSize: 30
-                color: root.ink.text
-            }
-
-            extra: [
-                Column {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 2
-
-                    Repeater {
-                        model: ScriptModel {
-                            values: TasksService.queue.slice(0, 3)
-                            objectProp: "key"
-                        }
-
-                        TaskRow {
-                            required property var modelData
-
-                            width: parent.width
-                            task: modelData
-                            dated: false
-                            ink: ({
-                                text: root.ink.text, muted: root.ink.muted, accent: root.ink.accent,
-                                accentText: root.ink.accentText, raised: root.ink.raised, red: Theme.red
-                            })
-                            onOpened: {
-                                TasksService.open(modelData.key)
-                                ModuleService.requestPanel("board")
-                            }
-                        }
-                    }
-                }
-            ]
-        }
-    }
-
-    // A note is its text at any size; see `NoteFace`.
-    Component {
-        id: notesWide
-
-        NoteFace { ink: root.ink; row: root.row; family: "4x2" }
     }
 
     // A picture of your own; see `PhotoFace`.

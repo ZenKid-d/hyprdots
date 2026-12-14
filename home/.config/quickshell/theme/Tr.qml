@@ -329,7 +329,6 @@ QtObject {
             "Weather": "Tiempo",
             "Markets": "Mercados",
             "Updates": "Actualizaciones",
-            "Pet": "Mascota",
             "Spectrum": "Espectro",
             "Under the windows": "Debajo de las ventanas",
             "Fill": "Relleno",
@@ -350,8 +349,6 @@ QtObject {
             "Two colours": "Dos colores",
             "Games": "Juegos",
             "Calendar": "Calendario",
-            "Notes": "Notas",
-            "Tasks": "Tareas",
             "Clock": "Reloj",
             "Photo": "Foto",
 
@@ -390,37 +387,12 @@ QtObject {
             "Follow": "Seguir",
             "Not found:": "No encontrado:",
 
-            "A note on the wallpaper is written the same way as one in the panel.":
-                "Una nota en el fondo se escribe igual que una del panel.",
-            "Handwriting": "A mano",
-            "The signature's script": "La letra de la firma",
-            "The interface face": "La tipografía de la interfaz",
             "Gone while a window is open": "Fuera mientras haya una ventana abierta",
-            "Over the windows": "Sobre las ventanas",
 
-            "How the creature is drawn, wherever it is drawn.":
-                "Cómo se dibuja la criatura, en todas partes donde se dibuja.",
-            "The species decides the colour and what the creature is; the style decides how it is drawn. The same drawing is used on the bar, in the pet's panel and on the desktop.":
-                "La especie decide el color y qué criatura es; el estilo decide cómo se dibuja. El mismo dibujo se usa en la barra, en el panel de la mascota y en el escritorio.",
-            "Creature": "Criatura",
-            "A different animal for each species.":
-                "Un animal distinto para cada especie.",
             "Plush": "Peluche",
-            "One round body, shaded.": "Un solo cuerpo redondo, sombreado.",
             "Paper": "Papel",
-            "Flat, cut from two tones.": "Plano, recortado en dos tonos.",
             "Pixel": "Píxel",
-            "A sprite, sixteen cells across.":
-                "Un sprite de dieciséis celdas de ancho.",
 
-            "Unhatched — care for it and see": "Sin eclosionar — cuídalo y verás",
-            "Bring out": "Sacar",
-            "Out": "Fuera",
-            "The next egg": "El próximo huevo",
-            "Levels across the family": "Niveles de la familia",
-            "All five found": "Los cinco encontrados",
-            "Nothing left to find — there is a star waiting at level fifteen for each of them.":
-                "No queda nada por encontrar — a cada una le espera una estrella en el nivel quince.",
 
             // ── DESKTOP ─────────────────────────────────────────────────────
             "The desktop": "El escritorio",
@@ -446,17 +418,11 @@ QtObject {
             "Large": "Grande",
             "Band": "Banda",
 
-            "Notes on the edge": "Notas en el borde",
             "Where": "Dónde",
             "Grid": "Cuadrícula",
             "Along the edge": "A lo largo del borde",
-            "Which notes": "Qué notas",
-            "New notes land here": "Las notas nuevas van aquí",
-            "Which note": "Qué nota",
             "Drop here to take it off": "Suéltalo aquí para quitarlo",
             "Drop here to leave it out": "Suéltalo aquí para no ponerlo",
-            "The newest": "La más reciente",
-            "New note": "Nota nueva",
             "Choose…": "Elegir…",
             "Caption": "Pie de foto",
             "Written under the picture": "Escrito bajo la foto",
@@ -534,7 +500,6 @@ QtObject {
             "Workspace overview": "Vista de espacios",
             "Session menu": "Menú de sesión",
             "Lock the screen": "Bloquear la pantalla",
-            "Task board": "Tablero de tareas",
             "Packages": "Paquetes",
 
             "Toggles": "Conmutadores",
@@ -667,8 +632,8 @@ QtObject {
             "Game mode on": "Modo juego activado",
             "Game mode off": "Modo juego desactivado",
             "Everything still, for a game or a slow machine.": "Todo quieto, para jugar o en un equipo lento.",
-            "Stops the shell's animations, the spectrum and the pet, makes the island, the dock and the widgets solid without shadows, and turns off Hyprland's animations, blur, shadow and glass. The settings below are kept and come back when it is turned off.":
-                "Para las animaciones del shell, el espectro y la mascota, vuelve sólidos y sin sombra la isla, el dock y los widgets, y apaga las animaciones, el desenfoque, la sombra y el cristal de Hyprland. Los ajustes de abajo se conservan y vuelven al desactivarlo.",
+            "Stops the shell's animations and the spectrum, makes the island, the dock and the widgets solid without shadows, and turns off Hyprland's animations, blur, shadow and glass. The settings below are kept and come back when it is turned off.":
+                "Para las animaciones del shell y el espectro, vuelve sólidos y sin sombra la isla, el dock y los widgets, y apaga las animaciones, el desenfoque, la sombra y el cristal de Hyprland. Los ajustes de abajo se conservan y vuelven al desactivarlo.",
             "Capture": "Capturar",
             "Annotate": "Anotar",
             "Read text": "Leer texto",
@@ -740,8 +705,6 @@ QtObject {
             "Open a panel or an action": "Abre un panel o una acción",
             "Find an open window": "Encuentra una ventana abierta",
             "Start a countdown": "Inicia una cuenta atrás",
-            "Note": "Nota",
-            "Keep a note": "Guarda una nota",
             "Copy something again": "Vuelve a copiar algo",
             "Emoji": "Emoji",
             "Copy an emoji": "Copia un emoji",
@@ -1147,8 +1110,8 @@ QtObject {
             // ── SYSTEM ──────────────────────────────────────────────────────
             "Changes are saved to the profile in use as you make them.":
                 "Los cambios se guardan en el perfil en uso a medida que los haces.",
-            "A profile holds the bar, widgets, dock, launcher, control centre, look, keys and wallpaper with its palette. Screens, your name and picture, language, weather location, GitHub user, Do not disturb and night light stay with the machine, and notes, tasks and clipboard are shared by every profile.":
-                "Un perfil guarda la barra, los widgets, el dock, el lanzador, el centro de control, el aspecto, las teclas y el fondo con su paleta. Las pantallas, tu nombre y foto, el idioma, la ubicación del tiempo, el usuario de GitHub, No molestar y la luz nocturna se quedan con la máquina, y las notas, las tareas y el portapapeles son comunes a todos los perfiles.",
+            "A profile holds the bar, widgets, dock, launcher, control centre, look, keys and wallpaper with its palette. Screens, your name and picture, language, weather location, GitHub user, Do not disturb and night light stay with the machine, and tasks and clipboard are shared by every profile.":
+                "Un perfil guarda la barra, los widgets, el dock, el lanzador, el centro de control, el aspecto, las teclas y el fondo con su paleta. Las pantallas, tu nombre y foto, el idioma, la ubicación del tiempo, el usuario de GitHub, No molestar y la luz nocturna se quedan con la máquina, y las tareas y el portapapeles son comunes a todos los perfiles.",
             "Profile": "Perfil",
             "New profile": "Perfil nuevo",
             "Import…": "Importar…",
@@ -1311,7 +1274,6 @@ QtObject {
             "A round cover": "Una portada redonda",
             "A rounded rectangle": "Un rectángulo redondeado",
             "Rectangle": "Rectángulo",
-            "Notes on the edges": "Notas en los bordes",
             "Position": "Posición",
             "Profiles, updates, language and this machine.":
                 "Perfiles, actualizaciones, idioma y este equipo.",
@@ -1321,8 +1283,8 @@ QtObject {
                 "La isla en reposo, lo que corre junto a la hora, y las notificaciones.",
             "The lyrics follow the Lyrics switch on the Modules page, and are looked up on lrclib.net.":
                 "Las letras siguen el interruptor Letras de la página Módulos, y se buscan en lrclib.net.",
-            "The notes stuck on the screen's edges and the spectrum's bars leave when a window opens and come back when the last one closes; the spectrum stops listening meanwhile. Off, the notes stay over the windows and the bars under them.":
-                "Las notas pegadas en los bordes de la pantalla y las barras del espectro se van cuando se abre una ventana y vuelven cuando se cierra la última; mientras tanto el espectro deja de escuchar. Desactivado, las notas se quedan sobre las ventanas y las barras debajo.",
+            "The spectrum's bars leave when a window opens and come back when the last one closes; the spectrum stops listening meanwhile. Off, the bars stay under the windows.":
+                "Las barras del espectro se van cuando se abre una ventana y vuelven cuando se cierra la última; mientras tanto el espectro deja de escuchar. Desactivado, las barras se quedan bajo las ventanas.",
             "The style keeps what is on the bar and only changes how it is drawn: grouped round the island, spread to the two edges, all inside one capsule, or a bezel across the top edge. What each side carries is arranged in Layout. Rounded corners round every screen, and curve under the bezel's ends.":
                 "El estilo mantiene lo que hay en la barra y solo cambia cómo se dibuja: agrupada alrededor de la isla, repartida hacia los dos bordes, todo dentro de una cápsula, o un marco a lo largo del borde superior. Lo que lleva cada lado se coloca en Disposición. Las esquinas redondeadas redondean cada pantalla y se curvan bajo los extremos del marco.",
             "The words of whatever is playing, wherever they are shown.":
@@ -1363,14 +1325,12 @@ QtObject {
             "1 unnamed device nearby": "1 dispositivo sin nombre cerca",
             "%1 unnamed devices nearby": "%1 dispositivos sin nombre cerca",
             "New task": "Tarea nueva",
-            "Nothing on the board yet": "Aún no hay nada en el tablero",
             "%1 task open": "%1 tarea abierta",
             "%1 tasks open": "%1 tareas abiertas",
             "%1 due today": "%1 para hoy",
             "%1 overdue": "%1 con retraso",
             "What has to be done": "Qué hay que hacer",
             "Anything else about it": "Algo más sobre ella",
-            "Pick a day": "Elige un día",
             "Find a key, or what it does…": "Busca una tecla, o lo que hace…",
             "%1 keys": "%1 teclas",
             "%1 of %2": "%1 de %2",
@@ -1387,8 +1347,6 @@ QtObject {
             "saved": "guardada",
             "Connect": "Conectar",
             "Nothing written down yet": "Aún no hay nada escrito",
-            "%1 note": "%1 nota",
-            "%1 notes": "%1 notas",
             "%1 archived": "%1 archivadas",
             "Hide archived": "Ocultar archivadas",
             "Show archived": "Ver archivadas",
@@ -1459,25 +1417,9 @@ QtObject {
             "Counts down on the island": "Cuenta atrás en la isla",
             "%1  ·  workspace %2": "%1  ·  espacio %2",
 
-            // ── THE ARCADE ──────────────────────────────────────────────────
-            "Best %1": "Récord %1",
-            "Not played yet": "Aún sin jugar",
-            "Moves %1": "Movimientos %1",
-            "Score %1": "Puntos %1",
-            "Solved": "Resuelto",
-            "Game over": "Fin de la partida",
-            "New best": "Nuevo récord",
-            "Play again": "Jugar otra vez",
-            "level": "nivel",
-            "lines": "líneas",
-
             // ── THE CONTROL CENTRE ──────────────────────────────────────────
             "Processor, memory, disks, the network": "Procesador, memoria, discos y red",
             "The whole desk, in a window": "Todo el escritorio, en una ventana",
-            "The creature living on the bar": "La criatura que vive en la barra",
-            "The arcade": "La sala de juegos",
-            "The deck of sticky notes": "El taco de notas adhesivas",
-            "To do, doing, done": "Por hacer, en curso, hecho",
             "Every workspace side by side": "Todos los espacios, uno al lado del otro",
             "Where you already are": "Donde ya estás",
             "The wallpaper and the palette": "El fondo de pantalla y la paleta",
@@ -1503,14 +1445,8 @@ QtObject {
             "1 entry kept": "1 entrada",
             "%1 entries kept": "%1 entradas",
             "%1?": "¿%1?",
-            "No notes yet": "Aún no hay notas",
             "%1 · best %2": "%1 · récord %2",
             "Nothing played yet": "Aún no has jugado",
-            "nothing yet": "nada aún",
-            "all done": "todo hecho",
-            "Nothing on the board": "Nada en el tablero",
-            "All done": "Todo hecho",
-            "%1 to do · %2": "%1 por hacer · %2",
             "M T W T F S S": "L M X J V S D",
             "Nothing new": "Nada nuevo",
             "%1  ·  feels %2°": "%1  ·  sensación %2°",
@@ -1546,8 +1482,6 @@ QtObject {
             "One screen": "Una pantalla",
             "%1 round": "%1 partida",
             "%1 rounds": "%1 partidas",
-            "%1 game": "%1 juego",
-            "%1 games": "%1 juegos",
             "moves": "movimientos",
             "points": "puntos",
             "%1 · nothing due": "%1 · nada pendiente",
@@ -1633,7 +1567,6 @@ QtObject {
             "yesterday": "ayer",
 
             // ── THE DESKTOP ─────────────────────────────────────────────────
-            "%1 late": "%1 con retraso",
             "%1 LATE": "VENCIDAS: %1",
             "%1 of the %2": "%1 de %2",
             "%1 of the week": "%1 de la semana",
@@ -1645,7 +1578,6 @@ QtObject {
             "%1 to do today": "%1 por hacer hoy",
             "adapter off": "adaptador apagado",
             "adapter on": "adaptador activo",
-            "ALL DONE": "TODO HECHO",
             "An egg": "Un huevo",
             "backlight": "retroiluminación",
             "best": "récord",
@@ -1691,11 +1623,8 @@ QtObject {
             "nothing to read": "nada que leer",
             "Nothing to read until Codex runs": "Nada que leer hasta que Codex se use",
             "Nothing to read yet": "Aún nada que leer",
-            "Nothing yet": "Nada aún",
-            "NOTHING YET": "NADA AÚN",
             "of the %1": "de %1",
             "of this block": "de este bloque",
-            "Open the board": "Abrir el tablero",
             "output": "salida",
             "output silenced": "salida silenciada",
             "paused": "en pausa",
@@ -1705,7 +1634,6 @@ QtObject {
             "renewed": "renovado",
             "this block": "este bloque",
             "this week": "esta semana",
-            "TO DO": "POR HACER",
             "until Codex runs again": "hasta que Codex vuelva a usarse",
             "up": "encendido",
             "up to date": "al día",

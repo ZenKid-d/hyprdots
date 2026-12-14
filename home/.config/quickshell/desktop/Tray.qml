@@ -19,8 +19,8 @@ import "../components"
 // the grid, or click it to place it on the first free cell, and change its
 // shape there; while anything is carried the card steps aside for a strip
 // along the bottom, and a widget dropped on it is removed. Every module is
-// offered regardless of its current state. Notes and the spectrum also land
-// on an edge when let go against one.
+// offered regardless of its current state. The spectrum also lands on an
+// edge when let go against one.
 //
 // The ghost (the face at full size while dragged) lives on the board rather
 // than here, so it can leave the card.
@@ -58,7 +58,7 @@ EditTray {
 
     // Out of the way while anything on the desk is carried, the strip
     // standing in for it.
-    stowed: root.pulling !== "" || DesktopService.dragging !== "" || DeckService.dragging !== ""
+    stowed: root.pulling !== "" || DesktopService.dragging !== ""
     zoneParent: root.board
     dropLabel: root.pulling !== "" ? Tr.t("Drop here to leave it out") : Tr.t("Drop here to take it off")
 
@@ -167,9 +167,7 @@ EditTray {
                 root.pulling = ""
                 DesktopService.landing = null
                 DeckService.receiving = ""
-                if (edge !== "" && moduleId === "notes")
-                    DesktopService.addDeck(onScreen, edge)
-                else if (edge !== "" && moduleId === "spectrum")
+                if (edge !== "" && moduleId === "spectrum")
                     DesktopService.addSpectrum(onScreen, edge)
                 else if (spot)
                     DesktopService.add(moduleId, spot.screen, spot.col, spot.row)
@@ -198,14 +196,13 @@ EditTray {
             DeckService.receiving = ""
             return
         }
-        // A notes piece against an edge is a deck there, and a spectrum the
-        // bars along it if it has none yet; anywhere else, a square.
-        const edged = root.pulling === "notes" || root.pulling === "spectrum"
+        // A spectrum against an edge is the bars along it if it has none yet;
+        // anywhere else, a square.
+        const edged = root.pulling === "spectrum"
         const edge = edged
             ? DesktopService.edgeAt(pointer.x, pointer.y, root.board.width, root.board.height) : ""
         DeckService.receivingScreen = name
-        DeckService.receiving = root.pulling !== "spectrum" || DesktopService.spectrumTakes(name, edge)
-            ? edge : ""
+        DeckService.receiving = DesktopService.spectrumTakes(name, edge) ? edge : ""
         if (edge !== "") {
             DesktopService.landing = null
             return

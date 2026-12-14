@@ -73,8 +73,6 @@ ShellRoot {
         void SessionService.sleepPending
         // Seeds the example profiles on a first install.
         void ProfileService.arrived
-        // Lists the virtual camera, so a call can pick it.
-        void CameraService.ready
     }
 
     // ── SCREENS ─────────────────────────────────────────────────────────────
@@ -214,18 +212,6 @@ ShellRoot {
 
             screen: modelData
             live: modelData.name === root.liveScreenName
-        }
-    }
-
-    // Notes docked on the screen edges, on every screen, for the desktop's
-    // reason. A deck is a row like a widget and carries its screen too.
-    Variants {
-        model: Quickshell.screens
-
-        Deck {
-            required property var modelData
-
-            screen: modelData
         }
     }
 
@@ -523,30 +509,6 @@ ShellRoot {
     }
 
     GlobalShortcut {
-        name: "pet"
-        description: "Open the pet"
-        onPressed: root.island?.toggle("pet")
-    }
-
-    GlobalShortcut {
-        name: "games"
-        description: "Open the games"
-        onPressed: root.island?.toggle("games")
-    }
-
-    GlobalShortcut {
-        name: "notes"
-        description: "Open the notes"
-        onPressed: root.island?.toggle("notes")
-    }
-
-    GlobalShortcut {
-        name: "board"
-        description: "Open the task board"
-        onPressed: root.island?.toggle("board")
-    }
-
-    GlobalShortcut {
         name: "keys"
         description: "Show every key"
         onPressed: root.island?.toggle("keys")
@@ -651,12 +613,6 @@ ShellRoot {
         name: "screentime"
         description: "Open the screen time"
         onPressed: root.island?.toggle("screentime")
-    }
-
-    GlobalShortcut {
-        name: "camera"
-        description: "Open the camera effects"
-        onPressed: root.island?.toggle("camera")
     }
 
     // The clipboard and the emoji are launcher modes: pressed again on that

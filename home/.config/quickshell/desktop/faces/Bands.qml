@@ -25,7 +25,7 @@ Item {
     // Colours resolved by the widget. Faces read this rather than `Theme`.
     property var ink: DesktopService.inkFor(null)
 
-    // The desktop row, for faces that draw what it names (a note).
+    // The desktop row, for faces that draw what it names (a picture).
     property var row: null
 
     readonly property var components: ({
@@ -34,7 +34,6 @@ Item {
         github: githubBand,
         screentime: screenTimeBand,
         markets: marketsBand,
-        notes: notesBand,
         photo: photoBand,
         spectrum: spectrumBand
     })
@@ -175,13 +174,6 @@ Item {
                 }
             ]
         }
-    }
-
-    // A note on one line, readable at a distance; see `NoteFace`.
-    Component {
-        id: notesBand
-
-        NoteFace { ink: root.ink; row: root.row; family: "8x2" }
     }
 
     // A picture of your own, across the band; see `PhotoFace`.

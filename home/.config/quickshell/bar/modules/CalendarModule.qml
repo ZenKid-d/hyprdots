@@ -283,11 +283,6 @@ Item {
                                 id: rowMouse
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    TasksService.open(row.modelData.key)
-                                    ModuleService.requestPanel("board")
-                                }
                             }
                         }
                     }

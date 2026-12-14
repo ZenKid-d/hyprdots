@@ -399,10 +399,6 @@ Item {
                             task: modelData
                             dated: false
                             ink: root.paperInk
-                            onOpened: {
-                                TasksService.open(modelData.key)
-                                ModuleService.requestPanel("board")
-                            }
                         }
                     }
                 }

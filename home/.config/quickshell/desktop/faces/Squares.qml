@@ -28,7 +28,7 @@ Item {
     // Colours resolved by the widget. Faces read this rather than `Theme`.
     property var ink: DesktopService.inkFor(null)
 
-    // The desktop row, for faces that draw what it names (a note).
+    // The desktop row, for faces that draw what it names (a picture).
     property var row: null
 
     readonly property var components: ({
@@ -46,13 +46,9 @@ Item {
         claude: claudeSquare,
         codex: codexSquare,
         timer: timerSquare,
-        pet: petSquare,
-        games: gamesSquare,
         media: mediaSquare,
         clock: clockSquare,
         calendar: calendarSquare,
-        notes: notesSquare,
-        tasks: tasksSquare,
         photo: photoSquare
     })
 
@@ -312,61 +308,6 @@ Item {
         }
     }
 
-    Component {
-        id: gamesSquare
-
-        WidgetFace {
-
-            ink: root.ink
-            readonly property var last: GamesService.entry(GamesService.lastPlayed)
-
-            label: Tr.t("Games")
-            reading: last ? `${GamesService.bestOf(last.id)}` : "—"
-            note: last ? `${last.name} · ${Tr.t("best")}` : Tr.t("Nothing played yet")
-
-            RingIndicator {
-                anchors.fill: parent
-                thickness: 3
-                progress: 0
-                trackColor: root.ink.dim
-
-                Text {
-                    anchors.centerIn: parent
-                    text: "󰊗"
-                    font.family: Theme.fontMono
-                    font.pixelSize: 18
-                    color: root.ink.text
-                }
-            }
-        }
-    }
-
-    Component {
-        id: petSquare
-
-        WidgetFace {
-
-            ink: root.ink
-            label: PetService.name !== "" ? PetService.name : Tr.t("Pet")
-            reading: PetService.hatched ? Tr.t("Lv %1").arg(PetService.level) : Tr.t("Egg")
-            note: PetService.mood
-
-            RingIndicator {
-                anchors.fill: parent
-                thickness: 3
-                progress: PetService.progress
-                trackColor: root.ink.dim
-                fillColor: root.ink.text
-
-                PetFace {
-                    anchors.centerIn: parent
-                    size: 26
-                    lively: true
-                }
-            }
-        }
-    }
-
     // ── OTHER FACES ────────────────────────────────────────────────────────
 
     // The album art as the mark, at mark size; the 4×4 face has room for the
@@ -530,13 +471,6 @@ Item {
         }
     }
 
-    // Notes use one face for all four families.
-    Component {
-        id: notesSquare
-
-        NoteFace { ink: root.ink; row: root.row; family: "2x2" }
-    }
-
     // A picture of your own, one face for all four families; see `PhotoFace`.
     Component {
         id: photoSquare
@@ -549,30 +483,6 @@ Item {
         id: githubSquare
 
         GithubFace { ink: root.ink; family: "2x2" }
-    }
-
-    // Tasks left, and one line: overdue, else due today, else the next one.
-    Component {
-        id: tasksSquare
-
-        WidgetFace {
-
-            ink: root.ink
-            label: Tr.t("Tasks")
-            reading: `${TasksService.pending}`
-            note: TasksService.pending === 0
-                ? (TasksService.count === 0 ? Tr.t("nothing yet") : Tr.t("all done"))
-                : TasksService.summary
-            tint: TasksService.overdue.length > 0 ? Theme.red : root.ink.text
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰄲"
-                font.family: Theme.fontMono
-                font.pixelSize: 30
-                color: root.ink.text
-            }
-        }
     }
 
     // The first pair's price, short, and its change.
